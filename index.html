@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalization Capability Matrix | CMS Platform Comparison</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #f7f9fc;
+            color: #1a1f2e;
+            line-height: 1.4;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 32px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #000099 0%, #4248ED 100%);
+            color: white;
+            padding: 24px 28px;
+            margin: -32px -32px 28px -32px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .legend {
+            display: flex;
+            gap: 24px;
+            padding: 14px 20px;
+            background: #f7f9fc;
+            border: 1px solid #e2e6ed;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #1a1f2e;
+        }
+
+        .legend-ball {
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        .ball-full { color: #16a34a; }
+        .ball-partial { color: #d97706; }
+        .ball-none { color: #94a3b8; }
+
+        .matrix-section {
+            margin-bottom: 24px;
+        }
+
+        .category-label {
+            background: #000099;
+            color: white;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .matrix-table-wrapper {
+            border: 1px solid #e2e6ed;
+            border-radius: 0 0 6px 6px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            min-width: 1200px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        th {
+            background: #eef3ff;
+            color: #000099;
+            font-weight: 600;
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 2px solid #e2e6ed;
+        }
+
+        th:not(:first-child) {
+            text-align: center;
+            min-width: 140px;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #e2e6ed;
+            color: #1a1f2e;
+        }
+
+        td:not(:first-child):not(.rationale) {
+            text-align: center;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        td:first-child {
+            font-weight: 500;
+            color: #000099;
+            font-size: 12px;
+        }
+
+        th.rationale-header {
+            text-align: left;
+            min-width: 400px;
+        }
+
+        td.rationale {
+            text-align: left;
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.5;
+            max-width: 500px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafbfd;
+        }
+
+        tbody tr:hover {
+            background: #f0f4ff;
+        }
+
+        .summary-section {
+            margin-top: 28px;
+            border: 1px solid #e2e6ed;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .summary-header {
+            background: #000099;
+            color: white;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+        }
+
+        .summary-card {
+            padding: 18px;
+            text-align: center;
+            border-right: 1px solid #e2e6ed;
+        }
+
+        .summary-card:last-child {
+            border-right: none;
+        }
+
+        .summary-card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000099;
+            margin-bottom: 12px;
+        }
+
+        .summary-counts {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .count-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .count-ball {
+            font-size: 18px;
+        }
+
+        .count-num {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1f2e;
+        }
+
+        .count-label {
+            font-size: 10px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .methodology {
+            margin-top: 28px;
+            padding: 18px;
+            background: #f7f9fc;
+            border-radius: 6px;
+            border-left: 4px solid #4248ED;
+        }
+
+        .methodology h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #000099;
+        }
+
+        .methodology p {
+            font-size: 11px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body { padding: 0; background: white; }
+            .container { box-shadow: none; padding: 20px; }
+            header { margin: -20px -20px 20px -20px; }
+        }
+
+        @media (max-width: 768px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+            .summary-card {
+                border-right: none;
+                border-bottom: 1px solid #e2e6ed;
+            }
+            .summary-card:last-child {
+                border-bottom: none;
+            }
+            .legend {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Personalization Capability Matrix</h1>
+            <div class="subtitle">CMS Platform Comparison: Contentful vs Sanity.io vs Optimizely | May 2026 (validated against vendor documentation May 15, 2026)</div>
+        </header>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-ball ball-full">&#9679;</span>
+                <span>Strong native support</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-ball ball-partial">&#9680;</span>
+                <span>Partial support or requires add-ons</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-ball ball-none">&#9675;</span>
+                <span>No support or requires custom development</span>
+            </div>
+        </div>
+
+        <!-- Data Signal & Context Capabilities -->
+        <div class="matrix-section">
+            <div class="category-label">Data Signal & Context</div>
+            <div class="matrix-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Contentful</th>
+                            <th>Sanity.io</th>
+                            <th>Optimizely</th>
+                            <th class="rationale-header">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. NBA payload ingestion & signal consumption</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Can ingest NBA payloads via webhook-triggered content updates, but no native signal processing -- requires middleware. <strong>Sanity:</strong> GROQ queries can filter by signal attributes stored as document fields, but signal ingestion requires custom listeners. <strong>Optimizely:</strong> Native CDP integration with real-time event ingestion; ODP processes behavioral signals and feeds directly into content decisioning.</td>
+                        </tr>
+                        <tr>
+                            <td>2. Bi-directional feedback loop (content performance)</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Personalization product includes analytics tracking experiment performance, but full closed-loop optimization for non-experiment content still requires external pipeline (e.g., Segment). <strong>Sanity:</strong> No native analytics or feedback mechanism; all performance tracking must be built externally. <strong>Optimizely:</strong> Built-in experimentation results feed back into content optimization; ODP tracks interactions and updates audience profiles automatically.</td>
+                        </tr>
+                        <tr>
+                            <td>5. Prior product usage-aware messaging</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> No native user behavior tracking; requires external CDP or data warehouse integration to query usage history. <strong>Sanity:</strong> Same limitation -- headless CMS with no user context awareness; usage data must be passed in API queries from external systems. <strong>Optimizely:</strong> ODP maintains full customer profiles with product interaction history; content decisioning references purchase, browse, and engagement data natively.</td>
+                        </tr>
+                        <tr>
+                            <td>6. Cross-channel messaging history awareness</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="rationale"><strong>Contentful:</strong> No messaging orchestration layer; each channel integration operates independently with no shared delivery history. <strong>Sanity:</strong> Purely a content store with no delivery or messaging tracking capability. <strong>Optimizely:</strong> Messaging module tracks email/push/SMS delivery, but cross-channel deduplication requires additional configuration with ODP event unification.</td>
+                        </tr>
+                        <tr>
+                            <td>7. Partner intent & conversational context enrichment</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Can store partner metadata as structured content entries and filter by partner attributes, but no intent inference. <strong>Sanity:</strong> References system enables partner-to-content linking; GROQ can query by partner context, but no native intent processing. <strong>Optimizely:</strong> Audience segmentation can incorporate partner-level attributes, but conversational context requires custom integration with intent systems.</td>
+                        </tr>
+                        <tr>
+                            <td>19. Upstream data alerting & logging</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Webhooks provide content change notifications; can integrate with monitoring tools, but no native data quality alerting. <strong>Sanity:</strong> Listeners API provides real-time document change streams, but no built-in alerting or data quality monitoring. <strong>Optimizely:</strong> ODP includes data quality dashboards and event monitoring; platform alerts on integration failures and data pipeline issues.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Content Assembly & Personalization -->
+        <div class="matrix-section">
+            <div class="category-label">Content Assembly & Personalization</div>
+            <div class="matrix-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Contentful</th>
+                            <th>Sanity.io</th>
+                            <th>Optimizely</th>
+                            <th class="rationale-header">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>3. Dynamic selling story assembly</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Rich content modeling with references enables component-based assembly, but dynamic selection logic must be implemented in the delivery layer. <strong>Sanity:</strong> Portable Text and references support flexible content structures, but assembly orchestration is fully custom. <strong>Optimizely:</strong> Content Recommendations engine combined with audience segments enables automated content assembly with fallback rules built in.</td>
+                        </tr>
+                        <tr>
+                            <td>4. Partner-adapted messaging & tone of voice</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Multi-space or tagged entries can store tone variants, but selection logic based on partner profile requires custom implementation. <strong>Sanity:</strong> Content variants can be modeled with custom fields for tone/audience, but no native audience-based selection. <strong>Optimizely:</strong> Audience segments can target content variants, but tone adaptation still requires content authors to create distinct variants per partner type.</td>
+                        </tr>
+                        <tr>
+                            <td>8. Segment-aware RTB selection & composition (incl. fallback)</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Personalization product offers native audience segmentation with AI-powered suggestions and rule-based targeting; fallback chain logic may still require custom work in delivery layer. <strong>Sanity:</strong> No segmentation engine; all segment-to-content mapping must be implemented externally. <strong>Optimizely:</strong> Native audience segmentation with content recommendations; supports fallback content rules and priority-based selection out of the box.</td>
+                        </tr>
+                        <tr>
+                            <td>9. Performance playback & impact feedback content</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Can store performance data as content entries via API, but no native analytics rendering or performance narrative generation. <strong>Sanity:</strong> No native analytics integration; performance data must be stored and rendered through custom implementations. <strong>Optimizely:</strong> Experimentation results dashboard with statistical significance; content performance metrics available natively for playback in stakeholder reporting.</td>
+                        </tr>
+                        <tr>
+                            <td>18. Offer strategy & bundle management</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Can model offer structures as content types, but pricing logic, eligibility rules, and bundle composition require external commerce systems. <strong>Sanity:</strong> Content modeling flexibility exists but no native commerce or offer management logic. <strong>Optimizely:</strong> Commerce module includes product recommendations, promotions engine, and bundle configuration with audience-targeted pricing rules.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Channel & Format Management -->
+        <div class="matrix-section">
+            <div class="category-label">Channel & Format Management</div>
+            <div class="matrix-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Contentful</th>
+                            <th>Sanity.io</th>
+                            <th>Optimizely</th>
+                            <th class="rationale-header">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10. Cross-channel content consistency</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Structured content model with channel-agnostic entries delivered via API ensures consistent content across all consuming channels. <strong>Sanity:</strong> Headless architecture with structured content and API delivery ensures channel-neutral content storage. <strong>Optimizely:</strong> Multi-channel content delivery with consistent content model; CMS entries serve web, email, and mobile from single source.</td>
+                        </tr>
+                        <tr>
+                            <td>11. Channel-format templating from single content intent</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Content types with presentation-agnostic fields; delivery SDKs enable channel-specific rendering from shared content entries. <strong>Sanity:</strong> Portable Text is specifically designed for multi-format rendering; serializers transform content to any output format. <strong>Optimizely:</strong> Content can be delivered to multiple channels, but templating is more tightly coupled to the web CMS; email/push require separate template configuration.</td>
+                        </tr>
+                        <tr>
+                            <td>12. Centralized localization & translation</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Native multi-locale support with per-field localization; built-in translation workflow integrations (Phrase, Smartling). <strong>Sanity:</strong> Document-level and field-level i18n with @sanity/document-internationalization plugin; flexible locale modeling. <strong>Optimizely:</strong> Localization supported but more oriented toward site-level language versions; field-level translation management less mature than headless CMS competitors.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Content Governance & Operations -->
+        <div class="matrix-section">
+            <div class="category-label">Content Governance & Operations</div>
+            <div class="matrix-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Contentful</th>
+                            <th>Sanity.io</th>
+                            <th>Optimizely</th>
+                            <th class="rationale-header">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>13. Content governance & approval workflow</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Roles, permissions, and workflow states (Draft/Changed/Published) with Workflows app for multi-step approval chains. <strong>Sanity:</strong> Basic draft/published states; custom workflow stages possible via document actions plugins, but no native multi-step approval. <strong>Optimizely:</strong> Built-in approval workflows with role-based permissions, content scheduling, and multi-step review chains in the CMS.</td>
+                        </tr>
+                        <tr>
+                            <td>14. Content A/B testing & optimization</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Native A/B testing and experimentation now available via Contentful Personalization product (Premium plan + add-on required); includes unlimited tests, AI-powered audience suggestions, and in-depth analytics. <strong>Sanity:</strong> Official Amplitude plugin enables experiment tracking within Sanity Studio; experimentation engine is Amplitude's, not native to Sanity. <strong>Optimizely:</strong> Industry-leading experimentation platform with statistical engine, multi-armed bandits, and full-stack feature experimentation built in.</td>
+                        </tr>
+                        <tr>
+                            <td>21. Content inventory & variant visibility</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Content model explorer and entry listing provide clear inventory; tags and content types enable variant tracking. <strong>Sanity:</strong> Vision plugin and GROQ-powered Studio give full visibility into content inventory; custom dashboards can surface variant counts. <strong>Optimizely:</strong> Content tree and asset management provide inventory views; variant tracking through experimentation dashboard.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Campaign & Communication Management -->
+        <div class="matrix-section">
+            <div class="category-label">Campaign & Communication Management</div>
+            <div class="matrix-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Contentful</th>
+                            <th>Sanity.io</th>
+                            <th>Optimizely</th>
+                            <th class="rationale-header">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15. Marketing campaign coexistence with NBA</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> Can tag content by campaign or NBA origin, but prioritization and conflict resolution between campaigns and NBA must be built in middleware. <strong>Sanity:</strong> No campaign management or prioritization features; all orchestration between marketing campaigns and NBA content is external. <strong>Optimizely:</strong> Campaign management with audience targeting coexists with recommendations engine; priority rules can manage NBA vs. campaign content conflicts.</td>
+                        </tr>
+                        <tr>
+                            <td>16. Global communication frequency management</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="rationale"><strong>Contentful:</strong> No communication delivery layer; frequency capping must be implemented entirely in the messaging/orchestration platform. <strong>Sanity:</strong> No message delivery or frequency management capability. <strong>Optimizely:</strong> Messaging module supports some frequency rules for email campaigns, but global cross-channel frequency capping requires ODP configuration and custom logic.</td>
+                        </tr>
+                        <tr>
+                            <td>17. Timezone & quiet hours respect</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="rationale"><strong>Contentful:</strong> No delivery scheduling or timezone awareness; must be handled by the messaging/orchestration layer. <strong>Sanity:</strong> No delivery or scheduling capability. <strong>Optimizely:</strong> Send-time optimization available in messaging module for email, but quiet hours enforcement across all channels requires additional configuration.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analytics & Visibility -->
+        <div class="matrix-section">
+            <div class="category-label">Analytics & Visibility</div>
+            <div class="matrix-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Contentful</th>
+                            <th>Sanity.io</th>
+                            <th>Optimizely</th>
+                            <th class="rationale-header">Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>20. Channel performance & attribution dashboards</td>
+                            <td class="ball-partial">&#9680;</td>
+                            <td class="ball-none">&#9675;</td>
+                            <td class="ball-full">&#9679;</td>
+                            <td class="rationale"><strong>Contentful:</strong> No native analytics dashboards; content performance tracking requires integration with analytics platforms (GA4, Amplitude, etc.). <strong>Sanity:</strong> No built-in analytics; all performance visibility must come from external tools. <strong>Optimizely:</strong> Built-in experimentation analytics with conversion tracking and attribution; ODP provides cross-channel performance dashboards.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="summary-section">
+            <div class="summary-header">Summary: Support Level Counts (out of 21 capabilities)</div>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h3>Contentful</h3>
+                    <div class="summary-counts">
+                        <div class="count-item">
+                            <span class="count-ball ball-full">&#9679;</span>
+                            <span class="count-num">6</span>
+                            <span class="count-label">Full</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-ball ball-partial">&#9680;</span>
+                            <span class="count-num">10</span>
+                            <span class="count-label">Partial</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-ball ball-none">&#9675;</span>
+                            <span class="count-num">5</span>
+                            <span class="count-label">None</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <h3>Sanity.io</h3>
+                    <div class="summary-counts">
+                        <div class="count-item">
+                            <span class="count-ball ball-full">&#9679;</span>
+                            <span class="count-num">4</span>
+                            <span class="count-label">Full</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-ball ball-partial">&#9680;</span>
+                            <span class="count-num">6</span>
+                            <span class="count-label">Partial</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-ball ball-none">&#9675;</span>
+                            <span class="count-num">11</span>
+                            <span class="count-label">None</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <h3>Optimizely</h3>
+                    <div class="summary-counts">
+                        <div class="count-item">
+                            <span class="count-ball ball-full">&#9679;</span>
+                            <span class="count-num">14</span>
+                            <span class="count-label">Full</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-ball ball-partial">&#9680;</span>
+                            <span class="count-num">7</span>
+                            <span class="count-label">Partial</span>
+                        </div>
+                        <div class="count-item">
+                            <span class="count-ball ball-none">&#9675;</span>
+                            <span class="count-num">0</span>
+                            <span class="count-label">None</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="methodology">
+            <h3>Assessment Methodology</h3>
+            <p>
+                <strong>Source:</strong> 21 personalization capabilities from TSC Confluence (Expedia Group) |
+                <strong>Assessment Date:</strong> May 2026 |
+                <strong>Method:</strong> Platform capability assessment based on official documentation, vendor feature sets, and publicly available information.
+            </p>
+            <p style="margin-top: 6px;">
+                <strong>Key Insight:</strong> Optimizely leads with 14/21 strong native capabilities, reflecting its full DXP architecture with built-in experimentation, segmentation, and CDP integration. Contentful and Sanity excel at content delivery and multi-channel consistency but require integration work for advanced personalization. Contentful's Premium DXP tier narrows the gap with A/B testing and personalization features. Contentful's Personalization product (Premium plan add-on) now provides native A/B testing and audience segmentation, narrowing the gap further. Sanity offers maximum flexibility for custom implementations but has the fewest native personalization features.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
